@@ -3,8 +3,8 @@ import { HttpError } from "../middleware/errorHandler.js";
 import { SYSTEM_MESSAGES } from "../types/sourceTypes.js";
 
 async function mlRequest<T>(path: string, init?: RequestInit): Promise<T> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), env.ML_SERVICE_TIMEOUT_MS);
+  const baseUrl = env.ML_SERVICE_URL.replace(/\/$/, "");
+  const effectiveTimeoutMs = Math.max(env.ML_SERVICE_TIMEOUT_MS, 45000);
 
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -14,23 +14,43 @@ async function mlRequest<T>(path: string, init?: RequestInit): Promise<T> {
     headers["X-ML-Service-Key"] = env.ML_SERVICE_API_KEY;
   }
 
-  let response: globalThis.Response;
-  try {
-    response = await fetch(`${env.ML_SERVICE_URL}${path}`, {
-      ...init,
-      headers,
-      signal: controller.signal,
-    });
-  } catch (err) {
-    clearTimeout(timer);
+  let response: globalThis.Response | undefined;
+  let lastErr: unknown;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), effectiveTimeoutMs);
+    try {
+      const candidate = await fetch(`${baseUrl}${path}`, {
+        ...init,
+        headers,
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (attempt === 0 && (candidate.status === 502 || candidate.status === 503 || candidate.status === 504)) {
+        await new Promise((r) => setTimeout(r, 1500));
+        continue;
+      }
+      response = candidate;
+      break;
+    } catch (err) {
+      clearTimeout(timer);
+      lastErr = err;
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 1500));
+        continue;
+      }
+    }
+  }
+
+  if (!response) {
     throw new HttpError(
       503,
       "INFERENCE_SERVICE_UNAVAILABLE",
       SYSTEM_MESSAGES.INFERENCE_SERVICE_UNAVAILABLE,
-      { cause: err instanceof Error ? err.message : "Connection failed" }
+      { cause: lastErr instanceof Error ? lastErr.message : "Connection failed" }
     );
   }
-  clearTimeout(timer);
 
   const body = await response.json().catch(() => null);
   if (!response.ok) {

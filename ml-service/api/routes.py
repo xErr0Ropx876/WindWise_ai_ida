@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Any
@@ -10,9 +11,8 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query
 
 from anomaly.scada_anomaly_service import run_scada_anomaly_detection
 from anomaly.telemetry_anomaly_service import run_telemetry_anomaly_detection
-from ml_config import BEST_MODEL_PATH, INTELLIGENCE_PARQUET_PATH, ML_SERVICE_API_KEY
+from ml_config import BEST_MODEL_PATH, INTELLIGENCE_PARQUET_PATH, ML_SERVICE_API_KEY, ML_SERVICE_DIR
 from explainability.shap_service import explain_single_prediction
-from federated.fl_experiment import get_saved_federated_baseline, run_kelmarsh_federated_experiment
 from historical.kelmarsh_store import (
     get_kelmarsh_eda_and_quality,
     get_kelmarsh_episodes,
@@ -29,7 +29,6 @@ from inference.power_service import (
 )
 from optimization.maintenance_service import run_optimization, run_recommendations
 from registry.model_registry import build_model_registry, get_model_spec
-from simulation.digital_twin import execute_what_if_simulation, resolve_real_baseline_record
 from schemas.ml_schemas import (
     BatchPredictRequest,
     BatchPredictResponse,
@@ -199,6 +198,8 @@ def get_simulation_baseline(
     turbine_id: str = Query(default="Kelmarsh 3"),
     timestamp: str | None = Query(default=None),
 ) -> dict[str, Any]:
+    from simulation.digital_twin import resolve_real_baseline_record
+
     try:
         return resolve_real_baseline_record(turbine_id=turbine_id, timestamp=timestamp)
     except (ValueError, FileNotFoundError) as exc:
@@ -207,6 +208,8 @@ def get_simulation_baseline(
 
 @router.post("/simulate/what-if", tags=["Digital Twin"])
 def simulate_what_if(req: WhatIfSimulationRequest) -> dict[str, Any]:
+    from simulation.digital_twin import execute_what_if_simulation
+
     try:
         return execute_what_if_simulation(
             turbine_id=req.turbine_id,
@@ -226,14 +229,16 @@ def simulate_what_if(req: WhatIfSimulationRequest) -> dict[str, Any]:
 
 @router.get("/federated/baseline", tags=["Federated Learning"])
 def get_federated_baseline() -> dict[str, Any]:
-    data = get_saved_federated_baseline()
-    if data is None:
+    artifact_path = ML_SERVICE_DIR / "artifacts" / "federated_baseline_kelmarsh.json"
+    if not artifact_path.exists():
         raise HTTPException(status_code=404, detail="No precomputed federated baseline artifact found.")
-    return data
+    return json.loads(artifact_path.read_text(encoding="utf-8"))
 
 
 @router.post("/federated/run", tags=["Federated Learning"])
 def run_federated_experiment(req: FederatedExperimentRequest) -> dict[str, Any]:
+    from federated.fl_experiment import run_kelmarsh_federated_experiment
+
     return run_kelmarsh_federated_experiment(
         num_rounds=req.num_rounds,
         local_epochs=req.local_epochs,
