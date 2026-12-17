@@ -55,12 +55,20 @@ export async function getEnergyAnalytics(req: Request, res: Response, next: Next
 export async function getWeatherAnalytics(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const limit = Math.min(Number(req.query.limit) || 100, 500);
-    const records = await WeatherReadingModel.find()
-      .sort({ observationTimestamp: -1 })
-      .limit(limit)
-      .lean();
+    const filter: Record<string, unknown> = {};
+    if (req.query.sourceId) filter.sourceId = String(req.query.sourceId);
+
+    const [records, availableSources] = await Promise.all([
+      WeatherReadingModel.find(filter)
+        .sort({ observationTimestamp: -1 })
+        .limit(limit)
+        .lean(),
+      WeatherReadingModel.distinct("sourceId"),
+    ]);
+
     res.json({
       count: records.length,
+      availableSources,
       statusMessage: records.length === 0 ? SYSTEM_MESSAGES.NO_DATA_AVAILABLE : null,
       records,
     });

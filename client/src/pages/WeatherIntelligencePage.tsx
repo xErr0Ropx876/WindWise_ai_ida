@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { useEffect, useState } from "react";
+import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { EmptyStateBanner } from "../components/EmptyStateBanner";
 import { WeatherVaneIcon } from "../components/retro/RetroIcons";
 import { RetroWindow } from "../components/retro/RetroWindow";
@@ -22,13 +23,34 @@ interface WeatherRecord {
 }
 
 export function WeatherIntelligencePage() {
+  const [selectedSource, setSelectedSource] = useState<string>("open_meteo_weather");
+
   const { data, isLoading, error } = useQuery({
-    queryKey: ["weather-analytics"],
+    queryKey: ["weather-analytics", selectedSource],
     queryFn: () =>
-      apiRequest<{ count: number; statusMessage: string | null; records: WeatherRecord[] }>(
-        "/api/analytics/weather?limit=96"
+      apiRequest<{
+        count: number;
+        availableSources?: string[];
+        statusMessage: string | null;
+        records: WeatherRecord[];
+      }>(
+        `/api/analytics/weather?limit=96${
+          selectedSource ? `&sourceId=${encodeURIComponent(selectedSource)}` : ""
+        }`
       ),
   });
+
+  useEffect(() => {
+    if (
+      data &&
+      data.count === 0 &&
+      data.availableSources &&
+      data.availableSources.length > 0 &&
+      !data.availableSources.includes(selectedSource)
+    ) {
+      setSelectedSource(data.availableSources[0]);
+    }
+  }, [data, selectedSource]);
 
   if (isLoading) {
     return (
@@ -46,7 +68,8 @@ export function WeatherIntelligencePage() {
     );
   }
 
-  if (data.count === 0) {
+  const availableSources = data.availableSources ?? [];
+  if (data.count === 0 && availableSources.length === 0) {
     return (
       <div className="space-y-4">
         <h1 className="font-serif text-3xl font-bold text-retro-ink">
@@ -60,12 +83,21 @@ export function WeatherIntelligencePage() {
     );
   }
 
-  const chartData = [...data.records].reverse().map((r) => ({
-    time: new Date(r.observationTimestamp).toISOString().slice(5, 16),
-    ws10: r.windSpeed10mMs,
-    ws80: r.windSpeed80mMs,
-    tempC: r.temperature2mC,
-  }));
+  const activeSourceLabel =
+    selectedSource === "nlr_india_wind_toolkit"
+      ? "NLR India Wind Toolkit (2014 WRF Modelled) — Muppandal, India"
+      : "Open-Meteo Observations & 48h Forecast — Kelmarsh Coordinates";
+
+  const chartData = [...data.records].reverse().map((r) => {
+    const iso = new Date(r.observationTimestamp).toISOString();
+    return {
+      // Include year (YYYY-MM-DD HH:mm) so historical 2014 and current 2026 dates are never ambiguous
+      time: `${iso.slice(0, 10)} ${iso.slice(11, 16)}`,
+      ws10: r.windSpeed10mMs,
+      ws80: r.windSpeed80mMs,
+      tempC: r.temperature2mC,
+    };
+  });
 
   return (
     <div className="space-y-6">
@@ -81,7 +113,23 @@ export function WeatherIntelligencePage() {
             Gridded meteorological observations &amp; forecasts (distinct from turbine nacelle anemometers).
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {availableSources.length > 1 && (
+            <div className="flex gap-1.5">
+              {availableSources.map((src) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setSelectedSource(src)}
+                  className={`retro-btn px-2.5 py-1 font-mono text-[10px] font-bold uppercase ${
+                    selectedSource === src ? "bg-retro-mint text-retro-ink" : "bg-retro-paper text-retro-muted"
+                  }`}
+                >
+                  {src === "nlr_india_wind_toolkit" ? "NLR India (2014)" : "Open-Meteo (Kelmarsh)"}
+                </button>
+              ))}
+            </div>
+          )}
           <SourceBadge type="MODELLED_WEATHER" />
           <SourceBadge type="WEATHER_FORECAST" />
         </div>
@@ -89,17 +137,24 @@ export function WeatherIntelligencePage() {
 
       <RetroWindow
         title="MET://WIND_SHEAR_PROFILE_10M_VS_80M"
-        subtitle="Wind Speed Profile (10 m vs 80 m hub-height grid) — Kelmarsh Coordinates"
+        subtitle={`Wind Speed Profile — ${activeSourceLabel}`}
         color="sky"
         rightSlot={<WeatherVaneIcon className="h-4 w-4 text-retro-ink" />}
-        bodyClassName="h-72 p-4"
+        bodyClassName="h-80 p-4"
       >
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={chartData}>
+          <LineChart data={chartData} margin={{ top: 8, right: 16, left: 4, bottom: 8 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#D6CFC2" />
-            <XAxis dataKey="time" stroke="#141413" fontSize={11} fontFamily="JetBrains Mono" />
-            <YAxis stroke="#141413" fontSize={11} fontFamily="JetBrains Mono" />
+            <XAxis
+              dataKey="time"
+              stroke="#141413"
+              fontSize={10}
+              fontFamily="JetBrains Mono"
+              minTickGap={48}
+            />
+            <YAxis stroke="#141413" fontSize={11} fontFamily="JetBrains Mono" unit=" m/s" width={64} />
             <Tooltip
+              labelFormatter={(lbl) => `${lbl} UTC`}
               contentStyle={{
                 backgroundColor: "#FFFDF8",
                 border: "1.5px solid #141413",
@@ -108,6 +163,7 @@ export function WeatherIntelligencePage() {
                 fontSize: "11px",
               }}
             />
+            <Legend wrapperStyle={{ fontSize: "11px", fontFamily: "JetBrains Mono" }} />
             <Line
               type="monotone"
               dataKey="ws80"
@@ -116,19 +172,21 @@ export function WeatherIntelligencePage() {
               strokeWidth={2}
               dot={false}
             />
-            <Line
-              type="monotone"
-              dataKey="ws10"
-              name="Wind 10m (m/s)"
-              stroke="#16A34A"
-              strokeWidth={2}
-              dot={false}
-            />
+            {chartData.some((d) => d.ws10 !== undefined && d.ws10 !== null) && (
+              <Line
+                type="monotone"
+                dataKey="ws10"
+                name="Wind 10m (m/s)"
+                stroke="#16A34A"
+                strokeWidth={2}
+                dot={false}
+              />
+            )}
           </LineChart>
         </ResponsiveContainer>
       </RetroWindow>
 
-      <RetroWindow title="MET://OPEN_METEO_OBSERVATIONS_UTC" color="neutral">
+      <RetroWindow title="MET://WEATHER_OBSERVATIONS_UTC" color="neutral">
         <div className="overflow-x-auto rounded-[4px] border-[1.5px] border-retro-ink">
           <table className="w-full text-left text-xs">
             <thead className="border-b-[1.5px] border-retro-ink bg-retro-parchment font-mono text-[10px] font-bold uppercase tracking-wider text-retro-ink">
