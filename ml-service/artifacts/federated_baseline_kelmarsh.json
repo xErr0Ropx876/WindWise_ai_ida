@@ -1,0 +1,299 @@
+{
+  "experiment_id": "FL-BD4545AB",
+  "classification": "FEDERATED_MODEL_RESULT",
+  "participant_type": "SIMULATED_PARTITIONED_KELMARSH",
+  "experiment_label": "SIMULATED FEDERATED EXPERIMENT USING PARTITIONED KELMARSH DATA",
+  "aggregation_algorithm": "Flower FedAvg",
+  "model_architecture": "PyTorch WindPowerMLP (16 -> 64 -> 32 -> 1)",
+  "model_version": "1.0.0",
+  "executed_at_utc": "2026-12-16T17:22:47.382166+00:00",
+  "config": {
+    "num_rounds": 5,
+    "local_epochs": 2,
+    "client_fraction": 1.0,
+    "dp_noise_std": 0.0,
+    "dp_clip_norm": null,
+    "total_clients": 6
+  },
+  "privacy_config": {
+    "raw_scada_shared_centrally": false,
+    "dp_noise_std": 0.0,
+    "dp_clip_norm": null,
+    "secure_aggregation_enabled": false
+  },
+  "comparison_metrics": {
+    "centralized_pytorch": {
+      "mae_kw": 63.6184135917716,
+      "rmse_kw": 84.83049134105342,
+      "r2": 0.9838428831939227,
+      "wape_pct": 6.926966932489577,
+      "nmae_pct": 3.1033372483791024
+    },
+    "local_only_mean_own_test_rmse_kw": 80.265,
+    "local_only_mean_cross_fleet_rmse_kw": 307.906,
+    "federated_fedavg_global": {
+      "mae_kw": 59.53919864514445,
+      "rmse_kw": 80.44489539019523,
+      "r2": 0.985470292139955,
+      "wape_pct": 6.482809565927104,
+      "nmae_pct": 2.904351153421681
+    },
+    "preserved_kelmarsh_lightgbm_reference_rmse_kw": 73.281
+  },
+  "round_metrics": [
+    {
+      "round": 1,
+      "participating_clients": [
+        "Kelmarsh 1",
+        "Kelmarsh 2",
+        "Kelmarsh 3",
+        "Kelmarsh 4",
+        "Kelmarsh 5",
+        "Kelmarsh 6"
+      ],
+      "mean_client_train_mse": 0.004967,
+      "global_test_rmse_kw": 146.609,
+      "global_test_mae_kw": 109.332,
+      "global_test_r2": 0.95174,
+      "global_test_wape_pct": 11.904
+    },
+    {
+      "round": 2,
+      "participating_clients": [
+        "Kelmarsh 1",
+        "Kelmarsh 2",
+        "Kelmarsh 3",
+        "Kelmarsh 4",
+        "Kelmarsh 5",
+        "Kelmarsh 6"
+      ],
+      "mean_client_train_mse": 0.000904,
+      "global_test_rmse_kw": 98.014,
+      "global_test_mae_kw": 73.264,
+      "global_test_r2": 0.97843,
+      "global_test_wape_pct": 7.977
+    },
+    {
+      "round": 3,
+      "participating_clients": [
+        "Kelmarsh 1",
+        "Kelmarsh 2",
+        "Kelmarsh 3",
+        "Kelmarsh 4",
+        "Kelmarsh 5",
+        "Kelmarsh 6"
+      ],
+      "mean_client_train_mse": 0.00077,
+      "global_test_rmse_kw": 88.176,
+      "global_test_mae_kw": 65.925,
+      "global_test_r2": 0.98254,
+      "global_test_wape_pct": 7.178
+    },
+    {
+      "round": 4,
+      "participating_clients": [
+        "Kelmarsh 1",
+        "Kelmarsh 2",
+        "Kelmarsh 3",
+        "Kelmarsh 4",
+        "Kelmarsh 5",
+        "Kelmarsh 6"
+      ],
+      "mean_client_train_mse": 0.000732,
+      "global_test_rmse_kw": 81.224,
+      "global_test_mae_kw": 60.031,
+      "global_test_r2": 0.98519,
+      "global_test_wape_pct": 6.536
+    },
+    {
+      "round": 5,
+      "participating_clients": [
+        "Kelmarsh 1",
+        "Kelmarsh 2",
+        "Kelmarsh 3",
+        "Kelmarsh 4",
+        "Kelmarsh 5",
+        "Kelmarsh 6"
+      ],
+      "mean_client_train_mse": 0.000709,
+      "global_test_rmse_kw": 80.445,
+      "global_test_mae_kw": 59.539,
+      "global_test_r2": 0.98547,
+      "global_test_wape_pct": 6.483
+    }
+  ],
+  "clients": [
+    {
+      "client_id": "Kelmarsh 1",
+      "participant_type": "SIMULATED_PARTITIONED_KELMARSH",
+      "dataset_slice_label": "Kelmarsh 2017 normal-operation partition (Kelmarsh 1)",
+      "train_samples": 35914,
+      "eval_samples": 7771,
+      "local_own_test_metrics": {
+        "mae_kw": 61.62643382907788,
+        "rmse_kw": 84.01290145419445,
+        "r2": 0.9838213681609729,
+        "wape_pct": 6.741574924635193,
+        "nmae_pct": 3.0061675038574576
+      },
+      "local_cross_fleet_test_metrics": {
+        "mae_kw": 130.2065380089088,
+        "rmse_kw": 219.82585547598947,
+        "r2": 0.8915030715101838,
+        "wape_pct": 14.17728503840459,
+        "nmae_pct": 6.351538439458966
+      },
+      "global_fedavg_on_client_test_metrics": {
+        "mae_kw": 59.033697094808076,
+        "rmse_kw": 79.45316647083341,
+        "r2": 0.985529876263472,
+        "wape_pct": 6.45794454286732,
+        "nmae_pct": 2.87969254121015
+      }
+    },
+    {
+      "client_id": "Kelmarsh 2",
+      "participant_type": "SIMULATED_PARTITIONED_KELMARSH",
+      "dataset_slice_label": "Kelmarsh 2017 normal-operation partition (Kelmarsh 2)",
+      "train_samples": 36128,
+      "eval_samples": 7775,
+      "local_own_test_metrics": {
+        "mae_kw": 59.47174434983462,
+        "rmse_kw": 78.42382791207844,
+        "r2": 0.9861557857987007,
+        "wape_pct": 5.579407642269812,
+        "nmae_pct": 2.901060699991933
+      },
+      "local_cross_fleet_test_metrics": {
+        "mae_kw": 214.48719454689274,
+        "rmse_kw": 363.22470173155455,
+        "r2": 0.703782541541738,
+        "wape_pct": 23.354020010661678,
+        "nmae_pct": 10.462789977897206
+      },
+      "global_fedavg_on_client_test_metrics": {
+        "mae_kw": 59.02527729273609,
+        "rmse_kw": 78.31354287669096,
+        "r2": 0.9861946958121701,
+        "wape_pct": 5.537521840236764,
+        "nmae_pct": 2.879281819157858
+      }
+    },
+    {
+      "client_id": "Kelmarsh 3",
+      "participant_type": "SIMULATED_PARTITIONED_KELMARSH",
+      "dataset_slice_label": "Kelmarsh 2017 normal-operation partition (Kelmarsh 3)",
+      "train_samples": 36095,
+      "eval_samples": 7768,
+      "local_own_test_metrics": {
+        "mae_kw": 67.88665640082529,
+        "rmse_kw": 88.46022604718577,
+        "r2": 0.982260177554695,
+        "wape_pct": 7.572836336428959,
+        "nmae_pct": 3.311544214674404
+      },
+      "local_cross_fleet_test_metrics": {
+        "mae_kw": 426.71328136216124,
+        "rmse_kw": 564.1886010823662,
+        "r2": 0.28532512476088434,
+        "wape_pct": 46.46184371425632,
+        "nmae_pct": 20.815282017666405
+      },
+      "global_fedavg_on_client_test_metrics": {
+        "mae_kw": 63.16419217869808,
+        "rmse_kw": 84.45724193392005,
+        "r2": 0.9838293689326432,
+        "wape_pct": 7.046039900209486,
+        "nmae_pct": 3.081180106277955
+      }
+    },
+    {
+      "client_id": "Kelmarsh 4",
+      "participant_type": "SIMULATED_PARTITIONED_KELMARSH",
+      "dataset_slice_label": "Kelmarsh 2017 normal-operation partition (Kelmarsh 4)",
+      "train_samples": 35880,
+      "eval_samples": 7769,
+      "local_own_test_metrics": {
+        "mae_kw": 57.0333064269461,
+        "rmse_kw": 75.24821717622454,
+        "r2": 0.9871787426962323,
+        "wape_pct": 5.905309774326371,
+        "nmae_pct": 2.782112508631517
+      },
+      "local_cross_fleet_test_metrics": {
+        "mae_kw": 101.89983177828589,
+        "rmse_kw": 151.56725288708037,
+        "r2": 0.9484212683723763,
+        "wape_pct": 11.095164517678768,
+        "nmae_pct": 4.9707235013797995
+      },
+      "global_fedavg_on_client_test_metrics": {
+        "mae_kw": 56.708970187705894,
+        "rmse_kw": 75.42863787816637,
+        "r2": 0.9871171865955412,
+        "wape_pct": 5.87172753819551,
+        "nmae_pct": 2.7662912286685803
+      }
+    },
+    {
+      "client_id": "Kelmarsh 5",
+      "participant_type": "SIMULATED_PARTITIONED_KELMARSH",
+      "dataset_slice_label": "Kelmarsh 2017 normal-operation partition (Kelmarsh 5)",
+      "train_samples": 35733,
+      "eval_samples": 7766,
+      "local_own_test_metrics": {
+        "mae_kw": 60.603826786269956,
+        "rmse_kw": 81.78402422313286,
+        "r2": 0.9853283204789497,
+        "wape_pct": 6.998092668243558,
+        "nmae_pct": 2.956284233476583
+      },
+      "local_cross_fleet_test_metrics": {
+        "mae_kw": 163.93281307331287,
+        "rmse_kw": 258.00074992828326,
+        "r2": 0.8505479638088006,
+        "wape_pct": 17.849504745520818,
+        "nmae_pct": 7.996722588942092
+      },
+      "global_fedavg_on_client_test_metrics": {
+        "mae_kw": 64.212346928768,
+        "rmse_kw": 89.1241568889975,
+        "r2": 0.9825765662612164,
+        "wape_pct": 7.414778539277461,
+        "nmae_pct": 3.132309606281366
+      }
+    },
+    {
+      "client_id": "Kelmarsh 6",
+      "participant_type": "SIMULATED_PARTITIONED_KELMARSH",
+      "dataset_slice_label": "Kelmarsh 2017 normal-operation partition (Kelmarsh 6)",
+      "train_samples": 35662,
+      "eval_samples": 7188,
+      "local_own_test_metrics": {
+        "mae_kw": 54.239257753278096,
+        "rmse_kw": 73.6607170032449,
+        "r2": 0.9867191153954792,
+        "wape_pct": 6.842620304080834,
+        "nmae_pct": 2.6458174513794193
+      },
+      "local_cross_fleet_test_metrics": {
+        "mae_kw": 196.65392482004452,
+        "rmse_kw": 290.6280914099966,
+        "r2": 0.8103577586837379,
+        "wape_pct": 21.412279204474356,
+        "nmae_pct": 9.592874381465586
+      },
+      "global_fedavg_on_client_test_metrics": {
+        "mae_kw": 54.73416484599574,
+        "rmse_kw": 74.49034751475725,
+        "r2": 0.9864182691391371,
+        "wape_pct": 6.9050559173531925,
+        "nmae_pct": 2.6699592607802805
+      }
+    }
+  ],
+  "limitations": [
+    "SIMULATED FEDERATED EXPERIMENT USING PARTITIONED KELMARSH DATA: Six turbines from Kelmarsh Wind Farm do not constitute six independent commercial organizations.",
+    "Federated learning alone does not guarantee differential privacy or prevent gradient/weight inversion without cryptographic secure aggregation and formally calibrated (epsilon, delta)-DP budgets."
+  ]
+}

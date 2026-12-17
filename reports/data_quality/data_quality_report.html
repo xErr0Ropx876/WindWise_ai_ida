@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WindWise Data Quality Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 2rem auto; max-width: 960px; color: #1e293b; line-height: 1.6; }
+  h1, h2 { color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.3rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0 2rem 0; }
+  th, td { border: 1px solid #cbd5e1; padding: 0.6rem 0.8rem; text-align: left; }
+  th { background: #f1f5f9; font-weight: 600; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.5rem 0; }
+  .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; }
+  .kpi .val { font-size: 1.5rem; font-weight: 700; color: #0284c7; }
+  .kpi .lbl { font-size: 0.85rem; color: #64748b; }
+</style>
+</head>
+<body>
+<h1>WindWise — SCADA Data Quality & Cleaning Report</h1>
+<p><strong>Dataset:</strong> Kelmarsh Wind Farm SCADA (2017, 6 × Senvion MM92, 10-minute UTC intervals)</p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">315,360</div><div class="lbl">Raw Rows</div></div>
+  <div class="kpi"><div class="val">311,564</div><div class="lbl">Cleaned Rows</div></div>
+  <div class="kpi"><div class="val">98.80%</div><div class="lbl">Retention Rate</div></div>
+  <div class="kpi"><div class="val">28,014</div><div class="lbl">Parasitic Power Rows Flagged</div></div>
+</div>
+<h2>Cleaning Audit Summary</h2>
+<table>
+  <tr><th>Step</th><th>Affected Rows</th><th>Treatment</th></tr>
+  <tr><td>Invalid Timestamps</td><td>0</td><td>Removed</td></tr>
+  <tr><td>Duplicate Keys</td><td>0</td><td>Removed</td></tr>
+  <tr><td>Missing Core Sensors (Wind/Power)</td><td>3,796</td><td>Removed (no artificial gap filling)</td></tr>
+  <tr><td>Physically Impossible Values</td><td>0</td><td>Removed</td></tr>
+  <tr><td>Pitch Encoder Spikes (&gt;95° or &lt;-10°)</td><td>300</td><td>Set to NaN + Flagged</td></tr>
+  <tr><td>Rotor RPM Spikes (&gt;25 RPM)</td><td>9</td><td>Set to NaN + Flagged</td></tr>
+  <tr><td>Parasitic Negative Power (&lt;0 kW)</td><td>28,014</td><td>Retained + Flagged</td></tr>
+  <tr><td>Above-Rated Power (&gt;2,050 kW)</td><td>3,400</td><td>Retained + Flagged</td></tr>
+</table>
+</body>
+</html>

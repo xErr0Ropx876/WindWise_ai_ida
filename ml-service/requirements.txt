@@ -1,0 +1,19 @@
+# WindWise ML Service dependencies (CPU-friendly, pins compatible with preserved artifacts)
+numpy>=1.24.0,<2.4
+pandas>=2.0.0
+scipy>=1.11.0
+scikit-learn>=1.3.0
+lightgbm>=4.0.0
+xgboost>=2.0.0
+shap>=0.44.0
+pyarrow>=14.0.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.9.0
+httpx>=0.27.0
+python-multipart>=0.0.9
+windpowerlib>=0.2.2
+floris>=4.0.0
+flwr>=1.15.0
+torch>=2.2.0
+pytest>=8.0.0,<9.0.0

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+ml-service/.venv/
+.pytest_cache/
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+server/.env
+client/.env
+ml-service/.env
+**/client_secret*.json
+
+# Oversized raw/CSV archives (>100 MB GitHub limit)
+data/raw/*.zip
+data/processed/wind_turbine_cleaned.csv
+
+# Node / React
+node_modules/
+client/dist/
+server/dist/
+client/coverage/
+server/coverage/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,63 @@
+{
+  "best_model_name": "LightGBM (Optuna Tuned)",
+  "feature_columns": [
+    "wind_speed_ms",
+    "wind_speed_sq",
+    "wind_speed_cubed",
+    "wind_dir_sin",
+    "wind_dir_cos",
+    "ambient_temp_c",
+    "air_density_proxy",
+    "effective_wind_power_index",
+    "hub_height_m",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "wind_speed_lag1",
+    "wind_speed_roll_mean_3",
+    "wind_speed_roll_std_3"
+  ],
+  "rated_power_kw": 2050.0,
+  "evaluation_date_utc": "2026-11-29 05:46 UTC",
+  "train_rows": 215412,
+  "val_rows": 46621,
+  "test_normal_rows": 46037,
+  "test_all_rows": 46730,
+  "train_metrics": {
+    "mae_kw": 35.869355794405166,
+    "rmse_kw": 52.52169954888966,
+    "r2": 0.9911086619203874,
+    "wape_pct": 6.371663161103198,
+    "nmae_pct": 1.7497246728978129
+  },
+  "val_metrics": {
+    "mae_kw": 39.56760501249055,
+    "rmse_kw": 56.737363755008296,
+    "r2": 0.9913315010908009,
+    "wape_pct": 6.019334055998265,
+    "nmae_pct": 1.9301270737800271
+  },
+  "test_metrics": {
+    "mae_kw": 53.15466137707967,
+    "rmse_kw": 73.2813695578564,
+    "r2": 0.9879427836354435,
+    "wape_pct": 5.787641672887216,
+    "nmae_pct": 2.5929103110770573
+  },
+  "physical_constraints_check": {
+    "pct_negative": 0.047787649064882594,
+    "pct_above_rated": 0.0,
+    "min_pred_kw": -2.1549706702828257,
+    "max_pred_kw": 2075.9010463867917
+  },
+  "optuna_best_params": {
+    "n_estimators": 239,
+    "max_depth": 6,
+    "num_leaves": 63,
+    "learning_rate": 0.02574484951056643,
+    "min_child_samples": 67,
+    "subsample": 0.7223651931039312,
+    "colsample_bytree": 0.9960660809801551
+  }
+}

@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #f5f0e6;
+    color: #141413;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    background-image: linear-gradient(to right, rgba(20, 20, 19, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 20, 19, 0.045) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  select,
+  textarea {
+    background-color: #fffdf8;
+    color: #141413;
+    border: 1.5px solid #141413;
+    border-radius: 4px;
+    box-shadow: 2px 2px 0px #141413;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    box-shadow: 3px 3px 0px #141413;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    background: #efe9dc;
+    border: 1.5px solid #141413;
+    border-radius: 2px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #ff8da1;
+    border: 1.5px solid #141413;
+    border-radius: 2px;
+    box-shadow: 2px 2px 0px #141413;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #ff8da1;
+    border: 1.5px solid #141413;
+    border-radius: 2px;
+    box-shadow: 2px 2px 0px #141413;
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.retro-window {
+  background-color: #fffdf8;
+  border: 1.5px solid #141413;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0px #141413;
+}
+
+.retro-card {
+  background-color: #fffdf8;
+  border: 1.5px solid #141413;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0px #141413;
+}
+
+.retro-btn {
+  border: 1.5px solid #141413;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0px #141413;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
+}
+
+.retro-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #141413;
+}
+
+.retro-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #141413;
+}
+
+.retro-badge {
+  border: 1.5px solid #141413;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0px #141413;
+}
+
+/* Retro Leaflet Map Popups & Attribution */
+.leaflet-container {
+  font-family: "DM Sans", sans-serif;
+  background: #efe9dc;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #fffdf8;
+  color: #141413;
+  border: 1.5px solid #141413;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0px #141413;
+}

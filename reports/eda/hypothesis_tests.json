@@ -1,0 +1,16 @@
+{
+  "spearman_wind_vs_power": {
+    "rho": 0.9709728986561864,
+    "p_value": 0.0
+  },
+  "winter_vs_summer_power": {
+    "winter_mean_kw": 788.1968150665841,
+    "summer_mean_kw": 460.8841453546605,
+    "mann_whitney_u": 3868969598.0,
+    "p_value": 0.0
+  },
+  "kruskal_across_turbines": {
+    "h_statistic": 3799.242948121366,
+    "p_value": 0.0
+  }
+}
